@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 import GameLayout from './GameLayout'
 import Information from '../Information/Information'
 import Field from '../Field/Field'
-import { store } from '../../state'
 import { makeMove, restartGame } from '../../actions'
 
 const WIN_PATTERNS = [
@@ -17,21 +16,16 @@ const WIN_PATTERNS = [
 ]
 
 export default function Game() {
-	const [gameState, setGameState] = useState(store.getState())
+	const gameState = useSelector((state) => state)
 
-	useEffect(() => {
-		const unsubscribe = store.subscribe(() => {
-			setGameState(store.getState())
-		})
-		return () => unsubscribe()
-	}, [])
+	const dispatch = useDispatch()
 
 	const handleCellClick = (index) => {
-		store.dispatch(makeMove(index))
+		dispatch(makeMove(index))
 	}
 
 	const handleRestart = () => {
-		store.dispatch(restartGame())
+		dispatch(restartGame())
 	}
 
 	return (
