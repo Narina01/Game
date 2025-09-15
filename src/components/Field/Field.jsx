@@ -1,11 +1,9 @@
-import PropTypes from 'prop-types'
+import React, { Component } from 'react'
 import FieldLayout from './FieldLayout'
 
-export default function Field({ field, onCellClick }) {
-	return <FieldLayout field={field} onCellClick={onCellClick} />
-}
-
-Field.propTypes = {
-	field: PropTypes.arrayOf(PropTypes.oneOf(['X', '0', ''])).isRequired,
-	onCellClick: PropTypes.func.isRequired,
+export default class Field extends Component {
+	render() {
+		const { field, onCellClick } = this.props
+		return <FieldLayout field={field} onCellClick={onCellClick} />
+	}
 }

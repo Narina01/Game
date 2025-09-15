@@ -1,18 +1,16 @@
-import PropTypes from 'prop-types'
 import InformationLayout from './InformationLayout'
+import React, { Component } from 'react'
 
-export default function Information({ currentPlayer, isGameEnded, isDraw }) {
-	return (
+export default class Information extends Component { 
+	render() {
+		const { currentPlayer, isGameEnded, isDraw } = this.props
+		return (
 		<InformationLayout
 			currentPlayer={currentPlayer}
 			isGameEnded={isGameEnded}
 			isDraw={isDraw}
 		/>
 	)
-}
+	}
+ } 
 
-Information.propTypes = {
-	currentPlayer: PropTypes.oneOf(['X', '0']).isRequired,
-	isGameEnded: PropTypes.bool.isRequired,
-	isDraw: PropTypes.bool.isRequired,
-}
